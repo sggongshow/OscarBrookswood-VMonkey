@@ -6,12 +6,13 @@
 // @grant       GM_addStyle
 // @include     *oscarEncounter/IncomingEncounter.do?*
 // @include     *casemgmt/forward.jsp?*
-// @version     26.06.24.1
+// @version     26.08.05.0
 // ==/UserScript==
 //window.moveTo(300, 100)
 
 //CLAYTON
 //Changelong
+// 26.08.05.0 - changed FID imaging req
 // 26.06.24.1 - added encoutner date change
 // 26.02.26.0 - changed + to +++ with wider width
 // 25.01.10.1 - chnaged fid mammo
@@ -343,7 +344,7 @@ function showAlert15()
   var res = myParam.indexOf('&')
   var demo_no = myParam.substring(0, res) //alert (demo_no)
   // INSERT YOU OWN form ID (fid=??) here
-  var formPath = vPath + '/eform/efmformadd_data.jsp?fid=4&demographic_no=' + demo_no + '&parentAjaxId=eforms' + '&appointment=' + ApptNum//alert(formPath)
+  var formPath = vPath + '/eform/efmformadd_data.jsp?fid=226&demographic_no=' + demo_no + '&parentAjaxId=eforms' + '&appointment=' + ApptNum//alert(formPath)
   window.open(formPath, 'Popup_Window9', 'toolbar=0,scrollbars=0,location=0,statusbar=0,menubar=0,resizable=0,width=1000,height=800,left = 312,top = 234');
 }
 
