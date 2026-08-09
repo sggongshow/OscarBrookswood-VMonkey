@@ -7,12 +7,13 @@
 // @include     *lab/CA/ALL/labDisplay.jsp?*
 // @require     https://code.jquery.com/jquery-3.6.0.js
 // @grant       GM_addStyle
-// @version	24.08.23.2
+// @version		26.08.08.0
 // ==/UserScript==
 //window.moveTo(300, 100)
 
 
 //Changelog
+//26.08.08.0 - shortcut alt-1 wasn't working added [0]. need to migrate $() to document. in future
 //24.08.23.2 - fixed echart button
 //24.07.04.2 - Clayton mod
 //24.01.07.2 - fixed changed in acknowledge shortcut issues after update
@@ -190,16 +191,20 @@ function showAlert() //acknowledge
     //If nothing in text box then won't click Label button
     var labelButton = $('[type="button"][value="Label"][id*="Label"]')
     var labelEntry = $('input[id*="acklabel"][type="text"][name*="label"]')
+
+    console.log(labelButton)
+    console.log(labelEntry)
     var labelEntryID = labelEntry.attr('id')
     var labelElement = document.getElementById(labelEntryID);
-
+    console.log(labelEntryID)
+    console.log(labelElement)
     //Check secondary textbox for value, input to original text box
     var newTextBoxVal = document.getElementById('newTextBoxInput').value
     labelElement.value = newTextBoxVal
     var labelEntryText = labelEntry.val()
 
     if (labelEntryText.length >0){ //check if anything in text box.
-      labelButton.click()
+      labelButton[0].click()
     }
 
   }else{//Edoc page
@@ -212,7 +217,7 @@ function showAlert() //acknowledge
     }
 
     var saveButton = $('input[type="submit"][name="save"][id*="save"]')
-    saveButton.click()
+    saveButton[0].click()
 
   	}
 
