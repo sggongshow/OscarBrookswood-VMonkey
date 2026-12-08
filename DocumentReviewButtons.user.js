@@ -7,12 +7,13 @@
 // @include     *lab/CA/ALL/labDisplay.jsp?*
 // @require     https://code.jquery.com/jquery-3.6.0.js
 // @grant       GM_addStyle
-// @version		26.08.08.0
+// @version		26.12.07.1
 // ==/UserScript==
 //window.moveTo(300, 100)
 
 
 //Changelog
+//26.12.07.1 - changed inputTextbox to 3-row 300px textarea and adjusted labDisplay button top offset
 //26.08.08.0 - shortcut alt-1 wasn't working added [0]. need to migrate $() to document. in future
 //24.08.23.2 - fixed echart button
 //24.07.04.2 - Clayton mod
@@ -126,13 +127,13 @@ document.addEventListener('keydown', function(theEvent) {
 
 
 
-//New input box that follows the page
-var inputTextbox = document.createElement('input');
-inputTextbox.type = 'text';
-inputTextbox.id = 'newTextBoxInput'
-inputTextbox.name = 'newTextBoxInput'
+//New multi-line textarea that follows the page
+var inputTextbox = document.createElement('textarea');
+inputTextbox.id = 'newTextBoxInput';
+inputTextbox.name = 'newTextBoxInput';
+inputTextbox.rows = 3;
 
-//--- Input box that follows page but for labs page
+//--- Textarea that follows page but for labs page
 if (window.location.pathname.includes("labDisplay.jsp")){
   //get original text field value
   var OGLabelObj = $('span[id*=labelspan][class=Field2]')
@@ -148,15 +149,15 @@ if (window.location.pathname.includes("labDisplay.jsp")){
   inputTextbox.value = OGLabelText
 
 
-	inputTextbox.setAttribute('style', 'width:120px;font-size:12px;padding:0px;position:fixed;top:20px;left:688px; border-color:red;');
+	inputTextbox.setAttribute('style', 'width:300px;font-size:12px;line-height:1.2;padding:2px;position:fixed;top:15px;left:560px;border-color:red;z-index:2;resize:vertical;');
 	document.body.appendChild(inputTextbox);
   inputTextbox.focus()
 }else{
   var OGLabelObj = $('input[id*=docDesc][name*=documentDes]')[0]
-  var OGLabelText = OGLabelObj.value
+  var OGLabelText = OGLabelObj ? OGLabelObj.value : ""
 
   inputTextbox.value = OGLabelText
-  inputTextbox.setAttribute('style', 'height:25px ;width:160px;font-size:14px;padding:0px;position:fixed;top:120px;right:10px; border-color:red;');
+  inputTextbox.setAttribute('style', 'width:300px;font-size:14px;line-height:1.2;padding:2px;position:fixed;top:120px;right:10px;border-color:red;z-index:2;resize:vertical;');
 	document.body.appendChild(inputTextbox);
   inputTextbox.focus()
 
@@ -172,7 +173,7 @@ input.value = 'Acknow';
 input.onclick = showAlert
 
 if (window.location.pathname.includes("labDisplay.jsp")){
-input.setAttribute('style', 'width:80px;font-size:16px;z-index:1;position:fixed;top:40px;left:720px; background-color:#66ff66;');
+input.setAttribute('style', 'width:80px;font-size:16px;z-index:1;position:fixed;top:75px;left:720px; background-color:#66ff66;');
 }else{
 input.setAttribute('style', 'width:80px;font-size:16px;z-index:1;position:fixed;top:30px;right:10px; background-color:#66ff66;');
 }
@@ -212,7 +213,7 @@ function showAlert() //acknowledge
     //console.log('transfer text')
     //console.log(OGLabelObj.value)
     //console.log(inputTextbox.value)
-    if (OGLabelObj.value.length < inputTextbox.value.length){
+    if (OGLabelObj && OGLabelObj.value.length < inputTextbox.value.length){
 			OGLabelObj.value =	inputTextbox.value
     }
 
@@ -255,7 +256,7 @@ input1.type = 'button';
 input1.value = 'Tickler';
 input1.onclick = showAlert1;
 if (window.location.pathname.includes("labDisplay.jsp")){
-input1.setAttribute('style', 'width:80px;font-size:16px;z-index:1;position:fixed;top:40px;left:640px; background-color:#FF6600;');
+input1.setAttribute('style', 'width:80px;font-size:16px;z-index:1;position:fixed;top:75px;left:640px; background-color:#FF6600;');
 }else{
 input1.setAttribute('style', 'width:80px;font-size:16px;z-index:1;position:fixed;top:60px;right:10px; background-color:#FF6600;');
 }
@@ -277,7 +278,7 @@ input2.type = 'button';
 input2.value = 'Echart';
 input2.onclick = OpenEchartFunc;
 if (window.location.pathname.includes("labDisplay.jsp")){
-input2.setAttribute('style', 'width:80px;font-size:16px;z-index:1;position:fixed;top:40px;left:560px;');
+input2.setAttribute('style', 'width:80px;font-size:16px;z-index:1;position:fixed;top:75px;left:560px;');
 }else{
 input2.setAttribute('style', 'width:80px;font-size:16px;z-index:1;position:fixed;top:90px;right:10px;');
 }
@@ -294,7 +295,7 @@ function OpenEchartFunc()
   	button.click()
   }
   */
-33
+
   var echartButton = document.querySelector('[id*=mainEchart]')
 
   if (echartButton == null){
@@ -325,7 +326,7 @@ if (window.location.pathname.includes("labDisplay.jsp")){
   input3.type = 'button';
   input3.value = '?Specialty';
   input3.onclick = showAlert3;
-  input3.setAttribute('style', 'width:80px;font-size:16px;z-index:1;position:fixed;top:40px;left:640px;');
+  input3.setAttribute('style', 'width:80px;font-size:16px;z-index:1;position:fixed;top:75px;left:640px;');
   //document.body.appendChild(input3);
   function showAlert3(){
 		//console.log("testspeci")
