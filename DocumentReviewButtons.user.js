@@ -7,12 +7,13 @@
 // @include     *lab/CA/ALL/labDisplay.jsp?*
 // @require     https://code.jquery.com/jquery-3.6.0.js
 // @grant       GM_addStyle
-// @version		26.12.07.1
+// @version		26.12.09.0
 // ==/UserScript==
 //window.moveTo(300, 100)
 
 
 //Changelog
+//26.12.09.0 - do not check descriptibe box length
 //26.12.07.1 - changed inputTextbox to 3-row 300px textarea and adjusted labDisplay button top offset
 //26.08.08.0 - shortcut alt-1 wasn't working added [0]. need to migrate $() to document. in future
 //24.08.23.2 - fixed echart button
@@ -213,9 +214,11 @@ function showAlert() //acknowledge
     //console.log('transfer text')
     //console.log(OGLabelObj.value)
     //console.log(inputTextbox.value)
-    if (OGLabelObj && OGLabelObj.value.length < inputTextbox.value.length){
+    /*if (OGLabelObj && OGLabelObj.value.length < inputTextbox.value.length){
 			OGLabelObj.value =	inputTextbox.value
-    }
+    }*/
+
+    OGLabelObj.value =	inputTextbox.value
 
     var saveButton = $('input[type="submit"][name="save"][id*="save"]')
     saveButton[0].click()
